@@ -79,3 +79,27 @@ The script restores locked versions with NuGet audit, builds, verifies rules and
 - [Infrastructure](AlquilerEquipos/backend/INFRAESTRUCTURA.md), [Windows operation](USO-LOCAL.md), [installation results](VERIFICACION-LOCAL.md) and [.NET 10 upgrade](MIGRACION-NET10.md)
 
 Detailed guides retain their original language. A workflow or Docker image definition alone is not evidence of a validated deployment.
+
+## Public demo and release verification
+
+The public Sites showcase is built from `AlquilerEquipos/frontend` using `npm run build:demo`. It reproduces availability conflicts, half-open date intervals, equipment states, reservation cancellation, pickup and return with fictional browser data. SQL locking and JWT policies are verified separately against the backend; they do not run inside the static showcase.
+
+The flat UI uses 1px borders, 6px corners, tabular figures and locally bundled fonts. Official 1440×1080 captures:
+
+![Reservations and rental status](docs/screenshots/reservas.png)
+
+![Equipment availability by date range](docs/screenshots/disponibilidad.png)
+
+Validation: 47 backend rule checks, 58 HTTP checks, 29 SQL checks; 16 frontend unit tests and 29 Playwright tests, including responsive WCAG checks. The frontend CI also audits dependencies. The existing GitHub workflows validate source; publishing the public demo additionally requires synchronizing the Sites source, building the explicit demo mode and deploying that saved version. A GitHub push alone does not publish Sites.
+
+```sh
+cd AlquilerEquipos/frontend
+npm ci
+npm run lint
+npm run test:unit
+npm run build:demo
+npx playwright install chromium
+npm run test:e2e
+# Regenerate official screenshots (PowerShell):
+# $env:UPDATE_SCREENSHOTS='1'; npx playwright test tests/captures.spec.ts
+```
