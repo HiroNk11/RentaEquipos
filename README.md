@@ -118,3 +118,27 @@ scripts/                           Validacion y generacion de SQL
 - [Actualizacion a .NET 10](MIGRACION-NET10.md)
 
 No se aplican migraciones automaticamente al iniciar la API. Un workflow configurado o una imagen Docker definida no equivalen a un despliegue validado.
+
+## Demo pública y verificación de publicación
+
+La demo pública de Sites se compila desde `AlquilerEquipos/frontend` con `npm run build:demo`. Reproduce conflictos de disponibilidad, intervalos semiabiertos, estados de equipo, cancelación, retiro y devolución con datos ficticios del navegador. Los bloqueos SQL y las políticas JWT se verifican por separado en backend; no se ejecutan en el showcase estático.
+
+La interfaz plana utiliza bordes de 1px, radios de 6px, cifras tabulares y fuentes locales. Capturas oficiales a 1440×1080:
+
+![Reservas y estados de alquiler](docs/screenshots/reservas.png)
+
+![Disponibilidad por período](docs/screenshots/disponibilidad.png)
+
+Validación: 47 controles de reglas backend, 58 HTTP y 29 SQL; 16 pruebas unitarias frontend y 29 Playwright, incluyendo revisión responsive y WCAG. El CI también audita dependencias. Los workflows de GitHub validan el código; publicar la demo requiere además sincronizar la fuente de Sites, compilar el modo demo explícito y desplegar esa versión guardada. Un push a GitHub no publica Sites automáticamente.
+
+```sh
+cd AlquilerEquipos/frontend
+npm ci
+npm run lint
+npm run test:unit
+npm run build:demo
+npx playwright install chromium
+npm run test:e2e
+# Regenerar capturas oficiales (PowerShell):
+# $env:UPDATE_SCREENSHOTS='1'; npx playwright test tests/captures.spec.ts
+```

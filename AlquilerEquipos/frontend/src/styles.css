@@ -11,6 +11,7 @@
   font-size: var(--text-base);
   line-height: 1.5;
   letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
 }
 fieldset {
   border: 0;
@@ -1078,7 +1079,7 @@ tbody tr:hover {
   border-color: #efd9d5;
 }
 .dialog {
-  border: 0;
+  border: 1px solid var(--border);
   padding: 0;
   border-radius: var(--radius-dialog);
   box-shadow: var(--shadow-overlay);
@@ -1090,7 +1091,6 @@ tbody tr:hover {
 }
 .dialog::backdrop {
   background: #14291f66;
-  backdrop-filter: blur(2px);
 }
 .dialog-header {
   display: flex;
