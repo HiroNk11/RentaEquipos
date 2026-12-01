@@ -1,5 +1,7 @@
 # RentaEquipos
 
+[English](README.en.md) · [Español](README.md)
+
 Sistema de alquiler de herramientas y equipos. El backend se organiza en la solucion **AlquilerEquipos**, con C#, ASP.NET Core 10, Entity Framework Core 10 y SQL Server.
 
 ## Demo interactiva
