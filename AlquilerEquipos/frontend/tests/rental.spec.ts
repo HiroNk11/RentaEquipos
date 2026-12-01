@@ -115,7 +115,7 @@ test("retiro y devolución con mantenimiento", async ({ page }) => {
   await page.getByRole("link", { name: "Equipos", exact: true }).click();
   await page.getByRole("searchbox").fill("EQ-TAL-001");
   await expect(
-    page.locator(".equipment-card").getByText("Mantenimiento", { exact: true }),
+    page.locator(".equipment-card").filter({ hasText: "EQ-TAL-001" }).getByText("Mantenimiento", { exact: true }),
   ).toBeVisible();
 });
 test("accesibilidad del resumen y formulario", async ({ page }) => {
