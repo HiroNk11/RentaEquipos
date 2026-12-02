@@ -103,3 +103,7 @@ npm run test:e2e
 # Regenerate official screenshots (PowerShell):
 # $env:UPDATE_SCREENSHOTS='1'; npx playwright test tests/captures.spec.ts
 ```
+
+## FinOps / Costos
+
+[Default-safe external services, offline operation and hosting limits / Proveedores externos, ejecución offline y límites de hosting](FINOPS.md).

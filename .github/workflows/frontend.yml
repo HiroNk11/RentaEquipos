@@ -40,5 +40,5 @@ jobs:
         if: failure()
         with:
           name: frontend-browser-report
-          path: AlquilerEquipos/frontend/playwright-report/
-          retention-days: 7
+          path: AlquilerEquipos/frontend/test-results/**/error-context.md
+          retention-days: 1
