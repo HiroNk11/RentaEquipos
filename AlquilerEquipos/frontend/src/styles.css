@@ -230,7 +230,7 @@ p {
   height: 40px;
   background: var(--primary);
   color: #d6f2db;
-  border-radius: 7px;
+  border-radius: 6px;
 }
 .workspace-label {
   font-size: 10px;
@@ -2350,3 +2350,20 @@ textarea:user-invalid {
     scroll-behavior: auto !important;
   }
 }
+
+/* Operational density: flat records, readable metadata and aligned amounts. */
+.stats-grid { gap: 12px; margin-bottom: 28px; }
+.stat { padding: 16px; min-height: 118px; }
+.stat > div { font-size: 14px; color: var(--muted); }
+.stat > small { font-size: 13px; color: var(--muted); }
+.equipment-grid { gap: 16px; }
+.equipment-info { padding: 14px 16px 10px; }
+.equipment-card { transition: border-color 150ms; }
+.equipment-card:hover { box-shadow: none; border-color: var(--border-input); }
+.equipment-meta > span:first-child { font-size: 13px; color: var(--muted); }
+table { font-size: 14px; }
+th { font-size: 13px; color: var(--muted); background: var(--surface-hover); }
+td { padding-block: 12px; }
+td strong { font-size: 14px; }
+td small { font-size: 13px; color: var(--muted); }
+@media(max-width:740px) { .stat { min-height: 110px; } }

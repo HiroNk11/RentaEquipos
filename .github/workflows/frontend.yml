@@ -36,6 +36,15 @@ jobs:
       - run: npm run test:unit
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Build explicit static showcase (no API)
+        run: npm run build:demo
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: renta-static-demo
+          path: AlquilerEquipos/frontend/dist/
+          retention-days: 1
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

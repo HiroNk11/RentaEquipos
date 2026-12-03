@@ -107,3 +107,6 @@ npm run test:e2e
 ## FinOps / Costos
 
 [Default-safe external services, offline operation and hosting limits / Proveedores externos, ejecución offline y límites de hosting](FINOPS.md).
+
+
+The current interface uses compact, flat 1px records, 6px corners and tabular amounts, with larger table headers and inventory metadata. Main frontend CI builds the explicit API-free demo and keeps a portable `renta-static-demo` artifact for one day. The existing Sites URL remains a separately published mirror; sync verified source and deploy its matching static archive. No provider credentials or backend are needed. See [FINOPS.md](FINOPS.md).
