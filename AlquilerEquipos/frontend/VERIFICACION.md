@@ -64,3 +64,10 @@ Para reutilizar servidores iniciados manualmente, definir `PLAYWRIGHT_BASE_URL` 
 El atlas ilustrativo de herramientas se generó con la herramienta integrada de imágenes y se optimizó a `public/images/equipos-demo.webp` (1536 × 1024, 121.230 bytes). Se utiliza exclusivamente en demostración. El prompt y su procedencia se describen en el README.
 
 Las fuentes se sirven localmente. `npm run build` genera `public/THIRD_PARTY_NOTICES.txt` con textos de licencias disponibles y metadatos de 39 dependencias de ejecución; Vite lo incluye en `dist/`.
+
+
+## Revalidación de demo y diseño — 2 de diciembre de 2026
+
+EN: The operational UI refresh retains 16 passing demo unit tests and 29 browser tests, including intercepted API/OIDC contracts, keyboard navigation and responsive WCAG AA audits. `npm run lint` and the explicit `npm run build:demo` pass. Official images in `docs/screenshots/` and the summary image are 1440×1080 at scale 1. The static showcase never exercises production authentication or SQL transactions. FINOPS opt-ins and backend code are unchanged. Main CI now also exports a small one-day static demo artifact; publishing the existing Sites URL remains a separate source-sync/build/deploy operation.
+
+ES: El ajuste operativo conserva los 16 unitarios de demo y 29 pruebas de navegador, incluidos contratos API/OIDC interceptados, teclado y auditorías WCAG AA responsivas. Lint y compilación explícita de demo aprobados. Las capturas oficiales son 1440×1080 con escala 1. No se alteran backend, autenticación real ni políticas FINOPS. El artefacto estático de CI dura un día y la publicación de Sites requiere sincronización y despliegue por separado.
